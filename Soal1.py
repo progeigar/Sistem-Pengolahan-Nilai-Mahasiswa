@@ -1,7 +1,3 @@
-# Soal 1: Sistem Pengolahan Nilai Mahasiswa
-# Python 3.8+, tanpa library eksternal.
-
-# [npm, name, assignment, midterm, final_exam, attendance]
 students = [
     ["2531001", "Andi", 80, 75, 88, 14],
     ["2531002", "Siti", 90, 85, 92, 13],
@@ -14,7 +10,7 @@ grade_names = ["A", "A-", "B+", "B", "B-", "C+", "C", "D", "E"]
 grade_limits = [85, 80, 75, 70, 65, 60, 55, 45, 0]
 grade_count = [0] * len(grade_names)
 
-MIN_ATTENDANCE = 11  # di bawah 75% dari 14 pertemuan
+MIN_ATTENDANCE = 11  
 MAX_ATTENDANCE = 14
 
 
@@ -185,7 +181,7 @@ def show_top3():
         best = None
         for row in students:
             if row[5] < MIN_ATTENDANCE or row in taken:
-                continue  # E karena kehadiran tidak ikut peringkat
+                continue  
             if best is None or calculate_final(row) > calculate_final(best):
                 best = row
         if best is None:
